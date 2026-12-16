@@ -1,0 +1,169 @@
+{
+  "spriteSize": 64,
+  "animations": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "frameCount": 4,
+      "frameDurationMs": 220,
+      "loop": true,
+      "directions": ["front", "back", "left", "right"]
+    },
+    {
+      "id": "walk",
+      "label": "Walk",
+      "frameCount": 6,
+      "frameDurationMs": 125,
+      "loop": true,
+      "directions": ["front", "back", "left", "right"]
+    },
+    {
+      "id": "wave",
+      "label": "Wave",
+      "frameCount": 10,
+      "frameDurationMs": 110,
+      "loop": false,
+      "returnTo": "idle",
+      "directions": ["front", "back", "left", "right"]
+    },
+    {
+      "id": "run",
+      "label": "Run",
+      "frameCount": 6,
+      "frameDurationMs": 95,
+      "loop": true,
+      "directions": ["front", "back", "left", "right"]
+    },
+    {
+      "id": "jump",
+      "label": "Jump",
+      "frameCount": 6,
+      "frameDurationMs": 110,
+      "loop": false,
+      "returnTo": "idle",
+      "directions": ["front", "back", "left", "right"]
+    },
+    {
+      "id": "happy",
+      "label": "Happy",
+      "frameCount": 10,
+      "frameDurationMs": 110,
+      "loop": false,
+      "returnTo": "idle",
+      "directions": ["front", "back", "left", "right"]
+    },
+    {
+      "id": "laugh",
+      "label": "Laugh",
+      "frameCount": 8,
+      "frameDurationMs": 120,
+      "loop": false,
+      "returnTo": "idle",
+      "directions": ["front", "back", "left", "right"]
+    },
+    {
+      "id": "curious",
+      "label": "Curious",
+      "frameCount": 8,
+      "frameDurationMs": 135,
+      "loop": false,
+      "returnTo": "idle",
+      "directions": ["front", "back", "left", "right"]
+    },
+    {
+      "id": "eat",
+      "label": "Eat",
+      "frameCount": 16,
+      "frameDurationMs": 130,
+      "loop": false,
+      "returnTo": "idle",
+      "directions": ["front", "back", "left", "right"]
+    },
+    {
+      "id": "look",
+      "label": "Look Around",
+      "frameCount": 4,
+      "frameDurationMs": 200,
+      "loop": false,
+      "returnTo": "idle",
+      "directions": ["front", "back", "left", "right"]
+    },
+    {
+      "id": "sit",
+      "label": "Sit",
+      "frameCount": 4,
+      "frameDurationMs": 240,
+      "loop": true,
+      "directions": ["front", "back", "left", "right"]
+    },
+    {
+      "id": "sleep",
+      "label": "Sleep",
+      "frameCount": 4,
+      "frameDurationMs": 280,
+      "loop": true,
+      "directions": ["front", "back", "left", "right"]
+    },
+    {
+      "id": "grab",
+      "label": "Grab / Hang",
+      "frameCount": 16,
+      "frameDurationMs": 95,
+      "loop": false,
+      "directions": ["front", "back", "left", "right"]
+    },
+    {
+      "id": "fall",
+      "label": "Air Fall",
+      "frameCount": 8,
+      "frameDurationMs": 95,
+      "loop": false,
+      "returnTo": "floor-fall",
+      "directions": ["front", "back", "left", "right"]
+    },
+    {
+      "id": "floor-fall",
+      "label": "Floor Fall",
+      "frameCount": 12,
+      "frameDurationMs": 115,
+      "loop": false,
+      "returnTo": "idle",
+      "directions": ["front", "back", "left", "right"]
+    }
+  ],
+  "grabAnchors": {
+    "front": { "x": 33, "y": 9 },
+    "back": { "x": 31, "y": 8 },
+    "left": { "x": 19, "y": 9 },
+    "right": { "x": 44, "y": 9 }
+  },
+  "objects": {
+    "acorn": "objects/acorn.png"
+  },
+  "eatAcornTrack": {
+    "front": [
+      [0, 0, false], [0, 0, false], [0, 0, false], [0, 0, false],
+      [0, 0, false], [9, 13, true], [3, 10, true], [3, 4, true],
+      [3, 5, true], [3, 4, true], [3, 5, true], [0, 0, false],
+      [0, 0, false], [0, 0, false], [0, 0, false], [0, 0, false]
+    ],
+    "back": [
+      [0, 0, false], [0, 0, false], [0, 0, false], [0, 0, false],
+      [0, 0, false], [-12, 12, true], [0, 0, false], [0, 0, false],
+      [0, 0, false], [0, 0, false], [0, 0, false], [0, 0, false],
+      [0, 0, false], [0, 0, false], [0, 0, false], [0, 0, false]
+    ],
+    "left": [
+      [0, 0, false], [0, 0, false], [0, 0, false], [0, 0, false],
+      [0, 0, false], [-11, 12, true], [-18, 8, true], [-21, 4, true],
+      [-21, 5, true], [-21, 4, true], [-21, 5, true], [0, 0, false],
+      [0, 0, false], [0, 0, false], [0, 0, false], [0, 0, false]
+    ],
+    "right": [
+      [0, 0, false], [0, 0, false], [0, 0, false], [0, 0, false],
+      [0, 0, false], [10, 12, true], [18, 8, true], [21, 4, true],
+      [21, 5, true], [21, 4, true], [21, 5, true], [0, 0, false],
+      [0, 0, false], [0, 0, false], [0, 0, false], [0, 0, false]
+    ]
+  }
+}

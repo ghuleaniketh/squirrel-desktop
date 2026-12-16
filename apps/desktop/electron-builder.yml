@@ -1,0 +1,40 @@
+appId: com.squirrel.desktop.companion
+productName: Squirrel Desktop Companion
+directories:
+  buildResources: build
+  output: dist
+files:
+  - out/**/*
+  - package.json
+asar: true
+npmRebuild: false
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+  executableName: squirrel-desktop-companion
+  category: Utility
+  icon: build/icon.png
+  synopsis: Autonomous pixel-art desktop companion
+appImage:
+  artifactName: Squirrel-Desktop-Companion-${version}-${arch}.AppImage
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: Squirrel-Desktop-Companion-Setup-${version}-${arch}.exe
+mac:
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+  category: public.app-category.utilities
+  icon: build/icon.png
+  artifactName: Squirrel-Desktop-Companion-${version}-${arch}.dmg

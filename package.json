@@ -1,0 +1,21 @@
+{
+  "name": "squirrel-desktop-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.6.0",
+  "description": "Cross-platform desktop companion featuring an autonomous pixel-art squirrel",
+  "scripts": {
+    "dev": "pnpm --filter @squirrel/desktop dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @squirrel/core test",
+    "package:linux": "pnpm build && pnpm --filter @squirrel/desktop package:linux",
+    "package:win": "pnpm build && pnpm --filter @squirrel/desktop package:win",
+    "package:mac": "pnpm build && pnpm --filter @squirrel/desktop package:mac",
+    "sync-assets": "node scripts/sync-assets.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
