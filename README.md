@@ -101,7 +101,7 @@ On **Wayland / Hyprland**, pass `--ozone-platform=x11` so XWayland enables progr
 ./Squirrel-Desktop-Companion-0.4.0-x64.AppImage --ozone-platform=x11
 ```
 
-See [`docs/linux-release.md`](docs/linux-release.md) for full build, verification, and troubleshooting details (including `--no-sandbox` on kernels with restricted user namespaces).
+See [`docs/linux-release.md`](docs/linux-release.md) for Linux AppImage build, verification, and troubleshooting details (including `--no-sandbox` on kernels with restricted user namespaces), and [`docs/windows-macos-installation.md`](docs/windows-macos-installation.md) for Windows and macOS installation instructions.
 
 ## Production Build
 
