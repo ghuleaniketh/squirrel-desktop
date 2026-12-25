@@ -58,15 +58,17 @@ Two separate DMG builds are generated.
 
 ### macOS Gatekeeper warning
 
-The current builds are not signed or notarized. macOS may block the first launch.
+The current builds are not signed or notarized, so macOS may block the first launch.
 
 If you trust the downloaded build:
 
-1. Control-click the application in Applications.
-2. Select **Open**.
-3. Review the warning and select **Open** if macOS offers the option.
+1. Try opening **Squirrel Desktop Companion** from **Applications** once and dismiss the warning. (Note: **macOS 15+ no longer allows the Control-click → Open bypass** for unsigned apps.)
+2. Open **System Settings → Privacy & Security**, scroll to the Security section, and click **Open Anyway**.
+3. If macOS says the app is **"damaged"** and cannot be opened, clear the quarantine attribute in Terminal and try again:
 
-If it remains blocked, check **System Settings → Privacy & Security** for an **Open Anyway** option.
+```bash
+xattr -cr "/Applications/Squirrel Desktop Companion.app"
+```
 
 Do not disable Gatekeeper globally.
 
