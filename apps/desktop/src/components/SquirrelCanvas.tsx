@@ -473,6 +473,12 @@ export const SquirrelCanvas = forwardRef<
       }
     );
 
+    const unsubWorkArea = window.squirrelDesktop?.onWorkAreaChanged(
+      (workArea) => {
+        auto.updateWorkArea(workArea);
+      }
+    );
+
     let rafId = 0;
     let lastTime = performance.now();
     let disposed = false;
@@ -620,6 +626,7 @@ export const SquirrelCanvas = forwardRef<
     return () => {
       disposed = true;
       unsubProximity?.();
+      unsubWorkArea?.();
       cancelAnimationFrame(rafId);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
@@ -629,13 +636,18 @@ export const SquirrelCanvas = forwardRef<
     const player = playerRef.current;
     if (!player) return;
     const state = player.getState();
+    let changed = false;
     if (state.animationId !== animationId) {
       player.setAnimation(animationId, true);
+      changed = true;
     }
     if (state.direction !== direction) {
       player.setDirection(direction);
+      changed = true;
     }
-    drawCurrentFrame();
+    if (changed) {
+      drawCurrentFrame();
+    }
   }, [animationId, direction]);
 
   return (

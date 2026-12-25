@@ -4,7 +4,7 @@ import { getGrabAnchor } from "@squirrel/assets";
 import type { Direction } from "@squirrel/shared-types";
 
 const DRAG_THRESHOLD_PX = 4;
-const HOLD_DELAY_MS = 140;
+const HOLD_DELAY_MS = 110;
 
 interface UseSquirrelDragOptions {
   direction: Direction;

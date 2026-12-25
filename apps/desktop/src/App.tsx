@@ -92,6 +92,23 @@ export function App() {
     canvasHandleRef.current?.forceBehaviour(behaviour);
   }, []);
 
+  const devPanelOpenRef = useRef(devPanelOpen);
+  devPanelOpenRef.current = devPanelOpen;
+
+  const handleAutonomousStatusChange = useCallback(
+    (status: AutonomousStatusSnapshot) => {
+      if (devPanelOpenRef.current) {
+        setAutonomousStatus(status);
+      }
+    },
+    []
+  );
+
+  const handleSpeechChange = useCallback((bubble: SpeechBubbleState | null) => {
+    if (devPanelOpenRef.current) {
+      setSpeechBubble(bubble);
+    }
+  }, []);
   const toggleDevPanel = useCallback(() => {
     setDevPanelOpen((prev) => {
       const next = !prev;
@@ -195,8 +212,8 @@ export function App() {
         onAnimationChange={setAnimationId}
         onDirectionChange={setDirection}
         onGrabPhaseChange={setGrabPhase}
-        onAutonomousStatusChange={setAutonomousStatus}
-        onSpeechChange={setSpeechBubble}
+        onAutonomousStatusChange={handleAutonomousStatusChange}
+        onSpeechChange={handleSpeechChange}
         onProximityReactionChange={setLastProximityReaction}
         onAssetsLoaded={setAssetStats}
       />

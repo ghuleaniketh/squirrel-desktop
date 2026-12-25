@@ -182,4 +182,7 @@ export interface SquirrelIpcApi {
   onMenuAction: (
     listener: (action: string) => void
   ) => () => void;
+  onWorkAreaChanged: (
+    listener: (workArea: WorkAreaBounds) => void
+  ) => () => void;
 }

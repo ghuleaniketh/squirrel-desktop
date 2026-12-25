@@ -33,7 +33,13 @@
 - [x] `electron-builder` Linux `x64` AppImage configuration (`Squirrel-Desktop-Companion-0.4.0-x64.AppImage`)
 - [x] `pnpm package:linux` script, `CHANGELOG.md`, and `docs/linux-release.md`
 
-## M5.2 — Git, Private GitHub Repo & CI/CD Preparation (Completed Locally)
+## M5.4 — macOS Runtime Optimization & Animation Refinement (Completed Locally)
+
+- [x] macOS window levels (`"status"` for pet, `"pop-up-menu"` for speech) + `setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: false })`
+- [x] Display-change listeners (`display-added`, `display-removed`, `display-metrics-changed`) + `squirrel:work-area-changed` sync
+- [x] Runtime IPC & React render optimizations (skip hidden speech repositioning, cursor-delta proximity polling, DevPanel-gated React state)
+- [x] Full-body hanging & release continuity (`grab` v2 + `fall` v2 synced from `squirrel-assets`)
+- [ ] Manual runtime verification on actual macOS hardware
 
 - [x] Local Git repository initialized on `main` with hardened `.gitignore`
 - [x] Cross-platform `electron-builder` targets (`AppImage` x64, Windows `nsis` x64, macOS `dmg` arm64/x64)

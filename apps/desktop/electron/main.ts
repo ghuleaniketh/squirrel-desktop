@@ -37,11 +37,32 @@ function syncSpeechWindowPosition(): void {
     !mainWindow ||
     mainWindow.isDestroyed() ||
     !speechWindow ||
-    speechWindow.isDestroyed()
+    speechWindow.isDestroyed() ||
+    !speechWindow.isVisible()
   ) {
     return;
   }
   positionSpeechWindow(speechWindow, mainWindow.getBounds());
+}
+
+function clampPetWindowToDisplay(): void {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+  const bounds = mainWindow.getBounds();
+  const display = screen.getDisplayMatching(bounds);
+  const workArea = display.workArea;
+
+  const minX = workArea.x;
+  const minY = workArea.y;
+  const maxX = workArea.x + Math.max(0, workArea.width - bounds.width);
+  const maxY = workArea.y + Math.max(0, workArea.height - bounds.height);
+
+  const nextX = clamp(bounds.x, minX, maxX);
+  const nextY = clamp(bounds.y, minY, maxY);
+  if (nextX !== bounds.x || nextY !== bounds.y) {
+    mainWindow.setPosition(nextX, nextY);
+    syncSpeechWindowPosition();
+  }
+  mainWindow.webContents.send("squirrel:work-area-changed", workArea);
 }
 
 function openOrFocusSettingsWindow(): void {
@@ -163,6 +184,10 @@ function showPetContextMenu(): void {
 
 function startProximityPolling(): void {
   if (proximityTimer) return;
+  let lastCursorX = Number.NaN;
+  let lastCursorY = Number.NaN;
+  let wasNear = false;
+
   proximityTimer = setInterval(() => {
     if (
       !mainWindow ||
@@ -174,12 +199,19 @@ function startProximityPolling(): void {
     }
 
     const cursor = screen.getCursorScreenPoint();
+    if (cursor.x === lastCursorX && cursor.y === lastCursorY) {
+      return;
+    }
+    lastCursorX = cursor.x;
+    lastCursorY = cursor.y;
+
     const bounds = mainWindow.getBounds();
     const petCenterX = bounds.x + bounds.width / 2;
     const petCenterY = bounds.y + bounds.height / 2;
     const distancePx = Math.hypot(cursor.x - petCenterX, cursor.y - petCenterY);
 
-    if (distancePx <= 220) {
+    if (distancePx <= 220 || wasNear) {
+      wasNear = distancePx <= 220;
       mainWindow.webContents.send("squirrel:proximity-event", {
         distancePx,
         cursorX: cursor.x,
@@ -280,7 +312,11 @@ function registerIpcHandlers(): void {
         throw new Error("Invalid set-always-on-top argument.");
       }
       if (!mainWindow || mainWindow.isDestroyed()) return false;
-      mainWindow.setAlwaysOnTop(rawEnabled);
+      if (process.platform === "darwin") {
+        mainWindow.setAlwaysOnTop(rawEnabled, "status");
+      } else {
+        mainWindow.setAlwaysOnTop(rawEnabled);
+      }
       return mainWindow.isAlwaysOnTop();
     }
   );
@@ -380,6 +416,10 @@ app.whenReady().then(() => {
     mainWindow = null;
   });
   startProximityPolling();
+
+  screen.on("display-added", clampPetWindowToDisplay);
+  screen.on("display-removed", clampPetWindowToDisplay);
+  screen.on("display-metrics-changed", clampPetWindowToDisplay);
 
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) {

@@ -108,7 +108,7 @@
       "id": "grab",
       "label": "Grab / Hang",
       "frameCount": 16,
-      "frameDurationMs": 95,
+      "frameDurationMs": 90,
       "loop": false,
       "directions": ["front", "back", "left", "right"]
     },
@@ -116,7 +116,7 @@
       "id": "fall",
       "label": "Air Fall",
       "frameCount": 8,
-      "frameDurationMs": 95,
+      "frameDurationMs": 90,
       "loop": false,
       "returnTo": "floor-fall",
       "directions": ["front", "back", "left", "right"]
@@ -125,7 +125,7 @@
       "id": "floor-fall",
       "label": "Floor Fall",
       "frameCount": 12,
-      "frameDurationMs": 115,
+      "frameDurationMs": 110,
       "loop": false,
       "returnTo": "idle",
       "directions": ["front", "back", "left", "right"]

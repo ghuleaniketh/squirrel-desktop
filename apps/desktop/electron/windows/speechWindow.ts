@@ -33,7 +33,8 @@ export function createSpeechWindow(): BrowserWindow {
 
   win.setIgnoreMouseEvents(true);
   if (process.platform === "darwin") {
-    win.setAlwaysOnTop(true, "floating");
+    win.setAlwaysOnTop(true, "pop-up-menu");
+    win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: false });
   } else {
     win.setAlwaysOnTop(true);
   }

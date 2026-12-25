@@ -36,7 +36,8 @@ export function createPetWindow(): BrowserWindow {
   });
 
   if (process.platform === "darwin") {
-    win.setAlwaysOnTop(true, "floating");
+    win.setAlwaysOnTop(true, "status");
+    win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: false });
   } else {
     win.setAlwaysOnTop(true);
   }

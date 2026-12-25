@@ -4,6 +4,7 @@ import type {
   SpeechBubbleState,
   SquirrelIpcApi,
   SquirrelSettings,
+  WorkAreaBounds,
 } from "@squirrel/shared-types";
 
 function subscribe<T>(
@@ -48,6 +49,8 @@ const api: SquirrelIpcApi = {
     subscribe("squirrel:proximity-event", listener),
   onMenuAction: (listener: (action: string) => void) =>
     subscribe("squirrel:menu-action", listener),
+  onWorkAreaChanged: (listener: (workArea: WorkAreaBounds) => void) =>
+    subscribe("squirrel:work-area-changed", listener),
 };
 
 contextBridge.exposeInMainWorld("squirrelDesktop", api);
