@@ -1,9 +1,11 @@
 import { app, BrowserWindow, dialog, ipcMain, Menu, screen } from "electron";
-import type {
-  MovementFrequency,
-  PersonalityType,
-  SpeechBubbleState,
-  SquirrelSettings,
+import {
+  PET_FOOT_BOTTOM_OFFSET_PX,
+  type MovementFrequency,
+  type PersonalityType,
+  type SpeechBubbleState,
+  type SquirrelSettings,
+  type WorkAreaBounds,
 } from "@squirrel/shared-types";
 import { detectPlatformCapabilities } from "./platform.js";
 import { SettingsStore } from "./settingsStore.js";
@@ -22,6 +24,26 @@ let proximityTimer: NodeJS.Timeout | null = null;
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
+}
+
+function clampToWorkArea(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  workArea: WorkAreaBounds
+): { x: number; y: number } {
+  const minX = workArea.x;
+  const minY = workArea.y;
+  const maxX = workArea.x + Math.max(0, workArea.width - width);
+  const maxY =
+    workArea.y +
+    Math.max(0, workArea.height - height + PET_FOOT_BOTTOM_OFFSET_PX);
+
+  return {
+    x: clamp(x, minX, maxX),
+    y: clamp(y, minY, maxY),
+  };
 }
 
 function broadcastSettings(settings: SquirrelSettings): void {
@@ -51,13 +73,13 @@ function clampPetWindowToDisplay(): void {
   const display = screen.getDisplayMatching(bounds);
   const workArea = display.workArea;
 
-  const minX = workArea.x;
-  const minY = workArea.y;
-  const maxX = workArea.x + Math.max(0, workArea.width - bounds.width);
-  const maxY = workArea.y + Math.max(0, workArea.height - bounds.height);
-
-  const nextX = clamp(bounds.x, minX, maxX);
-  const nextY = clamp(bounds.y, minY, maxY);
+  const { x: nextX, y: nextY } = clampToWorkArea(
+    bounds.x,
+    bounds.y,
+    bounds.width,
+    bounds.height,
+    workArea
+  );
   if (nextX !== bounds.x || nextY !== bounds.y) {
     mainWindow.setPosition(nextX, nextY);
     syncSpeechWindowPosition();
@@ -246,15 +268,13 @@ function registerIpcHandlers(): void {
 
       const bounds = mainWindow.getBounds();
       const display = screen.getDisplayMatching(bounds);
-      const workArea = display.workArea;
-
-      const minX = workArea.x;
-      const minY = workArea.y;
-      const maxX = workArea.x + Math.max(0, workArea.width - bounds.width);
-      const maxY = workArea.y + Math.max(0, workArea.height - bounds.height);
-
-      const nextX = clamp(bounds.x + deltaX, minX, maxX);
-      const nextY = clamp(bounds.y + deltaY, minY, maxY);
+      const { x: nextX, y: nextY } = clampToWorkArea(
+        bounds.x + deltaX,
+        bounds.y + deltaY,
+        bounds.width,
+        bounds.height,
+        display.workArea
+      );
 
       mainWindow.setPosition(nextX, nextY);
       syncSpeechWindowPosition();
@@ -277,15 +297,13 @@ function registerIpcHandlers(): void {
       const bounds = mainWindow.getBounds();
       const targetPoint = { x: Math.round(rawX), y: Math.round(rawY) };
       const display = screen.getDisplayNearestPoint(targetPoint);
-      const workArea = display.workArea;
-
-      const minX = workArea.x;
-      const minY = workArea.y;
-      const maxX = workArea.x + Math.max(0, workArea.width - bounds.width);
-      const maxY = workArea.y + Math.max(0, workArea.height - bounds.height);
-
-      const nextX = clamp(targetPoint.x, minX, maxX);
-      const nextY = clamp(targetPoint.y, minY, maxY);
+      const { x: nextX, y: nextY } = clampToWorkArea(
+        targetPoint.x,
+        targetPoint.y,
+        bounds.width,
+        bounds.height,
+        display.workArea
+      );
 
       mainWindow.setPosition(nextX, nextY);
       syncSpeechWindowPosition();

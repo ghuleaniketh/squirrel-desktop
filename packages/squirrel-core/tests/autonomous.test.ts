@@ -66,24 +66,25 @@ test("BehaviourScheduler pause and resume control selection", () => {
   assert.notEqual(scheduler.selectNext(1000), null);
 });
 
-test("MovementController selects safe destinations within workArea and picks directions", () => {
+test("MovementController selects safe destinations on the floor and picks horizontal directions", () => {
   const workArea = { x: 100, y: 50, width: 1000, height: 600 };
+  const expectedFloorY = 50 + 600 - 128 + 14;
   const rng = makeSeededRng(99);
 
   for (let i = 0; i < 20; i++) {
     const dest = chooseSafeDestination(
-      { x: 120, y: 60 },
+      { x: 120, y: expectedFloorY },
       workArea,
       128,
       { minDistancePx: 80, maxDistancePx: 300 },
       rng
     );
     assert.ok(dest.x >= workArea.x && dest.x <= workArea.x + workArea.width - 128);
-    assert.ok(dest.y >= workArea.y && dest.y <= workArea.y + workArea.height - 128);
+    assert.equal(dest.y, expectedFloorY);
   }
 
   const clamped = clampPositionToWorkArea({ x: -50, y: 9999 }, workArea, 128);
-  assert.deepEqual(clamped, { x: 100, y: 522 });
+  assert.deepEqual(clamped, { x: 100, y: expectedFloorY });
 
   assert.equal(pickDirectionForDelta(20, 5), "right");
   assert.equal(pickDirectionForDelta(-20, 5), "left");

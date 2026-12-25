@@ -1,7 +1,8 @@
-import type {
-  Direction,
-  WindowPosition,
-  WorkAreaBounds,
+import {
+  PET_FOOT_BOTTOM_OFFSET_PX,
+  type Direction,
+  type WindowPosition,
+  type WorkAreaBounds,
 } from "@squirrel/shared-types";
 import type { RandomFn } from "../behaviour/BehaviourConfig.js";
 
@@ -26,7 +27,9 @@ export function clampPositionToWorkArea(
   const minX = workArea.x;
   const minY = workArea.y;
   const maxX = workArea.x + Math.max(0, workArea.width - windowSize);
-  const maxY = workArea.y + Math.max(0, workArea.height - windowSize);
+  const maxY =
+    workArea.y +
+    Math.max(0, workArea.height - windowSize + PET_FOOT_BOTTOM_OFFSET_PX);
 
   return {
     x: Math.round(Math.min(Math.max(pos.x, minX), maxX)),
@@ -57,33 +60,35 @@ export function chooseSafeDestination(
 ): WindowPosition {
   const margin = options.marginPx ?? 16;
   const minX = workArea.x + margin;
-  const minY = workArea.y + margin;
   const maxX = Math.max(minX, workArea.x + workArea.width - windowSize - margin);
-  const maxY = Math.max(minY, workArea.y + workArea.height - windowSize - margin);
+  const floorY = Math.round(
+    workArea.y +
+      Math.max(0, workArea.height - windowSize + PET_FOOT_BOTTOM_OFFSET_PX)
+  );
 
-  if (maxX === minX && maxY === minY) {
-    return clampPositionToWorkArea(current, workArea, windowSize);
+  if (maxX === minX) {
+    return { x: Math.round(minX), y: floorY };
   }
 
-  for (let attempt = 0; attempt < 8; attempt++) {
-    const angle = rng() * Math.PI * 2;
-    const distance =
-      options.minDistancePx +
-      rng() * Math.max(0, options.maxDistancePx - options.minDistancePx);
-    const rawX = current.x + Math.cos(angle) * distance;
-    const rawY = current.y + Math.sin(angle) * distance;
-    const clamped = {
-      x: Math.round(Math.min(Math.max(rawX, minX), maxX)),
-      y: Math.round(Math.min(Math.max(rawY, minY), maxY)),
-    };
-    if (Math.hypot(clamped.x - current.x, clamped.y - current.y) >= 16) {
-      return clamped;
+  const distance =
+    options.minDistancePx +
+    rng() * Math.max(0, options.maxDistancePx - options.minDistancePx);
+  const primaryDir = rng() < 0.5 ? -1 : 1;
+
+  for (const dir of [primaryDir, -primaryDir]) {
+    const clampedX = Math.round(
+      Math.min(Math.max(current.x + dir * distance, minX), maxX)
+    );
+    if (Math.abs(clampedX - current.x) >= 16) {
+      return { x: clampedX, y: floorY };
     }
   }
 
+  const fallbackX =
+    Math.abs(maxX - current.x) >= Math.abs(current.x - minX) ? maxX : minX;
   return {
-    x: Math.round(minX + rng() * (maxX - minX)),
-    y: Math.round(minY + rng() * (maxY - minY)),
+    x: Math.round(fallbackX),
+    y: floorY,
   };
 }
 
@@ -125,7 +130,9 @@ export function stepTowardDestination(
   const minX = workArea.x;
   const minY = workArea.y;
   const maxX = workArea.x + Math.max(0, workArea.width - windowSize);
-  const maxY = workArea.y + Math.max(0, workArea.height - windowSize);
+  const maxY =
+    workArea.y +
+    Math.max(0, workArea.height - windowSize + PET_FOOT_BOTTOM_OFFSET_PX);
   const rawPosition = {
     x: Math.min(Math.max(current.x + dx * ratio, minX), maxX),
     y: Math.min(Math.max(current.y + dy * ratio, minY), maxY),

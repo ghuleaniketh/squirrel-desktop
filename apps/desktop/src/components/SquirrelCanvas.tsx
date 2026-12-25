@@ -16,9 +16,10 @@ import {
   ProximityReactionController,
   SpeechBubbleController,
 } from "@squirrel/core";
-import type {
-  AutonomousBehaviourId,
-  AutonomousStatusSnapshot,
+import {
+  PET_FOOT_BOTTOM_OFFSET_PX,
+  type AutonomousBehaviourId,
+  type AutonomousStatusSnapshot,
   CursorGrabPhase,
   Direction,
   ProximityReactionType,
@@ -275,7 +276,8 @@ export const SquirrelCanvas = forwardRef<
         window.squirrelDesktop?.getWorkArea(),
       ]).then(([pos, area]) => {
         if (!pos || !area || machine.getPhase() !== "FALLING") return;
-        const floorY = area.y + Math.max(0, area.height - 128);
+        const floorY =
+          area.y + Math.max(0, area.height - 128 + PET_FOOT_BOTTOM_OFFSET_PX);
         if (pos.y < floorY) {
           fallMotionRef.current = {
             active: true,

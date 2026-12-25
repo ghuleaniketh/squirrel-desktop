@@ -1,6 +1,13 @@
 export const DIRECTIONS = ["front", "back", "left", "right"] as const;
 export type Direction = (typeof DIRECTIONS)[number];
 
+/**
+ * Pixels between the squirrel's grounded feet (row 56 of 64, drawn at 2x)
+ * and the bottom edge of the 128x128 pet window. Allowing this overlap at
+ * the bottom of workArea lets the squirrel's feet rest on the Dock/taskbar.
+ */
+export const PET_FOOT_BOTTOM_OFFSET_PX = 14;
+
 export type CoreAnimationId = "idle" | "walk" | "wave";
 
 export interface AnimationDefinition {

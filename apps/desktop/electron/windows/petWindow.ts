@@ -1,5 +1,6 @@
 import path from "node:path";
 import { BrowserWindow, screen } from "electron";
+import { PET_FOOT_BOTTOM_OFFSET_PX } from "@squirrel/shared-types";
 
 export const PET_WINDOW_SIZE = 128;
 
@@ -8,7 +9,9 @@ export function createPetWindow(): BrowserWindow {
   const { x, y, width, height } = primaryDisplay.workArea;
 
   const initialX = Math.round(x + width - PET_WINDOW_SIZE - 48);
-  const initialY = Math.round(y + height - PET_WINDOW_SIZE - 48);
+  const initialY = Math.round(
+    y + height - PET_WINDOW_SIZE + PET_FOOT_BOTTOM_OFFSET_PX
+  );
 
   const win = new BrowserWindow({
     width: PET_WINDOW_SIZE,
