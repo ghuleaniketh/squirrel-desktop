@@ -8,6 +8,7 @@ files:
   - package.json
 asar: true
 npmRebuild: false
+afterPack: build/afterPack.cjs
 linux:
   target:
     - target: AppImage
